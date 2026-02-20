@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduLink</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+   <style>
+
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 20px;
+    color: #081D32;
+    text-decoration: none;
+}
+
+.logo i {
+    font-size: 18px;
+    color: #081D32;
+}
+
+/* .logo:hover {
+    color: #195898;
+} */
+
+/* .logo:hover i {
+    color: #195898;
+} */
+
+
+/* Group nav + login together */
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #195898;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #081D32;
+}
+
+.loginbtn {
+    background: linear-gradient(90deg, #195898, #081D32);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.loginbtn:hover {
+    opacity: 0.9;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  width: 450px;
+  background: transparent;
+  text-align: center;
+  position: relative;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  height: 55px;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.modal-content button {
+  width: 60%;
+  height: 55px;
+  border-radius: 10px;
+  border: none;
+  color: white;
+  font-size: 18px;
+  background: linear-gradient(90deg,#195898,#081D32);
+  cursor: pointer;
+}
+
+.close-btn {
+  position: absolute;
+  right: -40px;
+  top: -10px;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+/* ================= MAIN ================= */
+
+.main-content {
+    min-height: 60vh;
+    padding: 40px;
+    text-align: center;
+}
+
+.dashboard-section {
+    background: #f4f5f7;
+    padding: 70px 70px 90px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header layout */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 70px;
+}
+
+.dashboard-text h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.dashboard-text p {
+    font-size: 16px;
+    font-weight: 400;
+    color: #5f7fa6;
+}
+
+/* container to hold text + button */
+.logout-container{
+    position: absolute;
+    right: 40px;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* LOGOUT TEXT */
+.logout-text{
+    font-size: 14px;
+    font-weight: 500;
+    color: #081D32;
+    margin-bottom: 6px;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+    background: linear-gradient(90deg, #1f5d99, #0b1f35);
+    color: white;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;   
+    position: absolute;
+    right: 80px;
+    top: 110px;
+    white-space: nowrap;
+    
+}
+
+
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Cards Layout */
+.dashboard-cards {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+/* Individual Card */
+.dashboard-card {
+    background: #dfe3e8;
+    border: 1.5px solid #1f5d99;
+    border-radius: 14px;
+    padding: 30px 28px;
+    width: 240px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+.dashboard-card span {
+    font-size: 16px;
+    font-weight: 500;
+    color: #2d2d2d;
+}
+
+.dashboard-card h2 {
+    margin-top: 12px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #111827;
+}
+
+
+
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+.dashboard-section {
+    padding: 60px 8%;
+    background: #f5f7fa;
+    font-family: 'Inter', sans-serif;
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #081D32;
+    margin-bottom: 30px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 25px;
+    flex-wrap: nowrap;
+    margin-bottom: 60px;
+}
+
+.action-btn {
+    width: 200px;
+    height: 60px;
+    border-radius: 14px;
+    border: none;
+    background: #e2e6ea;
+    color: #081D32;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, #195898, #081D32);
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+.action-btn.active {
+    background: linear-gradient(135deg, #195898, #081D32);
+    color: white;
+}
+
+/* Tooltip */
+.action-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #081D32;
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.action-btn:hover::after {
+    opacity: 1;
+}
+
+/* Activities */
+
+.activity-title {
+    margin-top: 20px;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.action-btn::before {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #081D32 transparent transparent transparent;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.action-btn:hover::before {
+    opacity: 1;
+}
+
+
+.icon {
+    background: #195898;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.activity-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #081D32;
+    margin-bottom: 5px;
+}
+
+.activity-content p {
+    font-size: 14px;
+    color: #4D7399;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: #4D7399;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-links {
+    margin-bottom: 25px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 25px;
+    font-weight: 400;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: white;
+    margin: 0 12px;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+
+.footer p {
+    font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+
+    .nav a {
+        font-size: 14px;
+    }
+
+    .right-section {
+        gap: 15px;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-radius: 8px;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .right-section {
+        gap: 10px;
+    }
+
+    .loginbtn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 992px) {
+    .dashboard-cards {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-section {
+        padding: 50px 25px 70px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .logout-btn {
+        align-self: flex-start;
+    }
+
+    .dashboard-cards {
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .dashboard-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-layer-group"></i>
+           EduLink
+    </a>
+
+    <div class="right-section">
+        <nav class="nav">
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="students.html">Students</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="exams.html">Exams & Result</a>
+            <a href="Fees.html">Fees</a>
+            <a href="Settings.html">Settings</a>
+        </nav>
+
+        <button class="loginbtn" id="loginBtn">Login</button>
+
+    </div>
+    <div class="menu-toggle">☰</div>
+   
+
+</header>
+
+
+<!-- MAIN CONTENT (Demo Space) -->
+<main class="dashboard-section">
+
+    <div class="dashboard-header">
+        <div class="dashboard-text">
+            <h1>Dashboard</h1>
+            <p>Welcome back, Sarah! Here's a quick overview of your school's activities.</p>
+        </div>
+        <!-- <button class="logout-btn" onclick="window.location.href='home.html'"> -->
+            <!-- <button class="logout-btn" onclick="logoutUser()"></button> -->
+            <!-- <i class="fa-solid fa-arrow-right-from-bracket"></i> -->
+        <!-- </button> -->
+         <div class="logout-container">
+    <p class="logout-text">Logout</p>
+
+    <button class="logout-btn" onclick="logoutUser()">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        Logout
+    </button>
+</div>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <span>Total Students</span>
+            <h2>450</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Total Teachers</span>
+            <h2>30</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Classes</span>
+            <h2>15</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Attendance %</span>
+            <h2>92%</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Fees Status</span>
+            <h2>Paid</h2>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- ===== DASHBOARD SECTION START ===== -->
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <!-- Quick Actions -->
+        
+        <div class="quick-actions">
+
+            <button class="action-btn active">Add Student</button>
+            <button class="action-btn">Mark Attendance</button>
+            <button class="action-btn">View Reports</button>
+            <button class="action-btn">Add Teacher</button>
+            <button class="action-btn">Create Class</button>
+            <button class="action-btn">Generate Report</button>
+
+        </div>
+
+</div>
+
+
+
+        <!-- Recent Activities -->
+        <h2 class="section-title activity-title">Recent Activities</h2>
+
+        <div class="activity-list">
+
+            <div class="activity-item">
+               
+                    <i class="fa-solid fa-user-graduate"></i>
+              
+                <div class="activity-content">
+                    <h4>New student enrolled</h4>
+                    <p>Sophia Clark enrolled in Class 10A</p></br></br>
+                </div>
+            </div>
+
+            <div class="activity-item">
+              
+                    <i class="fa-solid fa-chalkboard-user"></i>
+           
+                <div class="activity-content">
+                    <h4>Teacher added</h4>
+                    <p>Mr. David Miller joined the faculty</p></br></br>
+                </div>
+            </div>
+
+            <div class="activity-item">
+              
+                    <i class="fa-solid fa-school"></i>
+                <div class="activity-content">
+                    <h4>Class created</h4>
+                    <p>Class 10B created</p></br></br></br></br></br>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ===== DASHBOARD SECTION END ===== -->
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+
+   <div class="social-icons">
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+   </div>
+
+
+    <p>©2024 EduLink. All rights reserved.</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close-btn" id="closeModal">&times;</span>
+
+    <form id="loginForm">
+
+      <input type="text" id="email" placeholder="Enter Email" />
+      <small class="error" id="emailError"></small>
+
+      <input type="password" id="password" placeholder="Enter Password" />
+      <small class="error" id="passwordError"></small>
+
+      <select id="role">
+        <option value="">Select Role</option>
+        <option value="Admin">Admin</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Student">Student</option>
+      </select>
+      <small class="error" id="roleError"></small>
+
+      <button type="submit">Login</button>
+
+    </form>
+
+  </div>
+
+</div>
+<script> 
+// // Simple Login Button Click
+// document.querySelector(".loginbtn").addEventListener("click", function() {
+//     alert("Login button clicked!");
+// });
+
+// const toggle = document.querySelector(".menu-toggle");
+// const nav = document.querySelector(".nav");
+
+// toggle.addEventListener("click", () => {
+//     nav.classList.toggle("active");
+// });
+
+// const buttons = document.querySelectorAll(".action-btn");
+
+// buttons.forEach(btn => {
+//     btn.addEventListener("click", () => {
+//         buttons.forEach(b => b.classList.remove("active"));
+//         btn.classList.add("active");
+//     });
+// });
+
+
+
+
+// const loginBtn = document.getElementById("loginBtn");
+// const modal = document.getElementById("loginModal");
+// const closeModal = document.getElementById("closeModal");
+// const form = document.getElementById("loginForm");
+
+// // loginBtn.onclick = () => {
+// //   modal.style.display = "block";
+// // }
+
+// loginBtn.addEventListener("click", () => {
+//   modal.style.display = "block";
+// });
+
+// closeModal.onclick = () => {
+//   modal.style.display = "none";
+// }
+
+// window.onclick = (e) => {
+//   if(e.target == modal){
+//     modal.style.display = "none";
+//   }
+// }
+
+// // VALIDATION
+
+// form.addEventListener("submit", function(e){
+
+//   e.preventDefault();
+
+//   let email = document.getElementById("email").value.trim();
+//   let password = document.getElementById("password").value.trim();
+//   let role = document.getElementById("role").value;
+
+//   let emailError = document.getElementById("emailError");
+//   let passwordError = document.getElementById("passwordError");
+//   let roleError = document.getElementById("roleError");
+
+//   emailError.innerHTML="";
+//   passwordError.innerHTML="";
+//   roleError.innerHTML="";
+
+//   let valid = true;
+
+//   let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+//   if(!email.match(emailPattern)){
+//     emailError.innerHTML="Enter valid email";
+//     valid=false;
+//   }
+
+//   if(password.length < 6){
+//     passwordError.innerHTML="Password must be 6 characters";
+//     valid=false;
+//   }
+
+//   if(role === ""){
+//     roleError.innerHTML="Select Role";
+//     valid=false;
+//   }
+
+//   if(valid){
+
+//     // SUCCESS → REDIRECT
+//     window.location.href = "Dashboard.html";
+
+//   }
+
+// });
+
+const loginBtn = document.getElementById("loginBtn");
+const modal = document.getElementById("loginModal");
+const closeModal = document.getElementById("closeModal");
+const form = document.getElementById("loginForm");
+
+loginBtn.addEventListener("click", (e) => {
+  e.preventDefault();          // ⭐ THIS FIXES DOUBLE CLICK ISSUE
+  modal.style.display = "flex";
+});
+
+closeModal.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+window.addEventListener("click", (e) => {
+  if(e.target === modal){
+    modal.style.display = "none";
+  }
+});
+
+form.addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const role = document.getElementById("role").value;
+
+  if(email !== "" && password.length >= 6 && role !== ""){
+
+      // ⭐ STORE LOGIN SESSION
+      localStorage.setItem("isLoggedIn","true");
+
+      // CLOSE MODAL
+      modal.style.display = "none";
+
+      // RELOAD PAGE
+      window.location.reload();
+
+  }
+
+});
+
+window.addEventListener("load", () => {
+
+  if(localStorage.getItem("isLoggedIn") === "true"){
+      modal.style.display = "none";
+  } 
+  else {
+      modal.style.display = "flex";
+  }
+
+});
+
+function logoutUser(){
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "dashboard.html";
+}
+</script>
+
+ 
+</body>
+</html>

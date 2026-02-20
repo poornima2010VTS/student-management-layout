@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLink</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    padding-top: 80px;   /* space for fixed navbar */
+    font-family: Inter, sans-serif;
+    background: #ffffff;  /* keep white */
+    color: #081D32;
+}
+
+
+/* HEADER */
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 80px;
+    box-sizing: border-box;
+    z-index: 1000;
+    border-bottom: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+/* Scroll Effect */
+.navbar.scrolled {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    padding: 14px 80px;
+}
+
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-icon{
+width:18px;
+height:18px;
+background:#000;
+clip-path:polygon(0 100%,0 60%,40% 60%,40% 20%,80% 20%,80% 0,100% 0,100% 100%);
+}
+
+.logo-text{
+font-weight:600;
+font-size:20px;
+}
+
+/* NAV RIGHT SIDE */
+.nav-links{
+display:flex;
+align-items:center;
+gap:40px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#000;
+font-weight:500;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+padding:10px 28px;
+border:none;
+border-radius:10px;
+background:linear-gradient(to right,#1F3D8A,#0A1E4F);
+color:white;
+cursor:pointer;
+font-weight:600;
+box-shadow:0 6px 15px rgba(10,30,79,0.3);
+transition:0.3s;
+}
+
+.login-btn:hover{
+transform:translateY(-2px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+/* HERO SECTION - FULL BACKGROUND STYLE */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background-image: url("heroimage.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;   /* THIS FIXES TRUNCATION */
+    background-color: #5f7f6f;  /* matches original green tone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* Dark overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(15, 76, 92, 0.55),
+        rgba(15, 76, 92, 0.55)
+    );
+}
+
+/* Hero Content */
+.hero-content {
+    position: relative;
+    max-width: 900px;
+    padding: 20px;
+}
+
+
+.hero h1 {
+    font-size: 56px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #f1f1f1;
+}
+
+/* Button */
+.btn-primary {
+    background: linear-gradient(to right, #2b6cb0, #1a365d);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+}
+
+/* SECTION COMMON */
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #4D7399;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* ADVANTAGES & MODULES */
+.advantages,
+.modules {
+    padding: 70px 10%;
+}
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    
+}
+
+.card {
+    background: white;
+    border: 1px solid #4D7399;
+    border-radius: 10px;
+    padding: 25px;
+    width: 250px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #081D32;
+}
+
+.card p {
+    color: #4D7399;
+    font-size: 14px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image img {
+        max-width: 350px;
+    }
+}
+
+/* FOOTER */
+.footer{
+background:#58779B;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.footer-links a{
+margin:20px;
+color:white;
+text-decoration:none;
+}
+
+/* FULL SCREEN BLACK MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CENTER BOX */
+.modal-box {
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    text-align: center;
+}
+
+/* TITLE */
+.modal-box h2 {
+    color: #0f1c2e;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+.modal-box input,
+.modal-box select {
+    padding: 18px;
+    border-radius: 12px;
+    border: none;
+    background: #d9d9d9;
+    font-size: 16px;
+    outline: none;
+}
+
+/* LOGIN BUTTON */
+.login-submit {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(to right, #2b6cb0, #0f1c2e);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.login-submit:hover {
+    transform: translateY(-3px);
+}
+
+/* DASHBOARD */
+.dashboard{
+display:none;
+text-align:center;
+padding:100px;
+}
+
+.logout{
+margin-top:20px;
+padding:10px 25px;
+background:red;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+    
+
+
+<!-- HEADER -->
+
+
+
+<header class="navbar" id="navbar">
+
+<div class="logo">
+<div class="logo-icon"></div>
+<span class="logo-text">EduLink</span>
+</div>
+
+<nav class="nav-links">
+<a href="home.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="features.html">Features</a>
+<a href="contact.html">Contact</a>
+<button class="login-btn" onclick="openModal()">Login</button>
+
+</nav>
+
+</header>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <h2>Welcome to EduLink</h2>
+
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+
+        <select id="role">
+            <option value="">Role</option>
+            <option>Admin</option>
+            <option>Teacher</option>
+            <option>Student</option>
+        </select>
+
+        <button class="login-submit" onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"> -->
+
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Smart Student Management Made Simple</h1>
+        <p>
+            Manage students, attendance, exams, and fees easily with one powerful system.
+        </p>
+           <a href="#" class="btn-primary" onclick="openModal()">Get Started</a>
+    </div>
+</section>
+
+
+<!-- SECTION 1 -->
+<section class="advantages">
+    <div class="section-title">
+        <h2>Our System's Advantages</h2>
+        <p>Discover the benefits of using our student management system to streamline your academic administration and improve communication.</p>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Centralized Student Data</h3>
+            <p>Keep all student information in one place for easy access and management.</p>
+        </div>
+
+        <div class="card">
+            <h3>Easy Attendance</h3>
+            <p>Streamline attendance tracking with digital tools and automated reports.</p>
+        </div>
+
+        <div class="card">
+            <h3>Accurate Exam Management</h3>
+            <p>Manage exams, results, and grading efficiently with automated processes.</p>
+        </div>
+
+        <div class="card">
+            <h3>Transparent Fee Monitoring</h3>
+            <p>Monitor fee payments, track outstanding balances, and generate reports.</p>
+        </div>
+
+        <div class="card">
+            <h3>Role-Based Access</h3>
+            <p>Control access levels for different users, ensuring data security and privacy.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="modules">
+    <div class="section-title">
+        <h2>Explore Our Modules</h2>
+        <p>Our system offers a range of modules to cover all aspects of student management, from admissions to reporting.</p>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Student Management</h3>
+            <p>Manage student records, admissions, and profiles efficiently.</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Management</h3>
+            <p>Track attendance, generate reports, and monitor trends.</p>
+        </div>
+
+        <div class="card">
+            <h3>Exams & Results</h3>
+            <p>Create exams, publish results, and manage grading systems.</p>
+        </div>
+
+        <div class="card">
+            <h3>Fees Management</h3>
+            <p>Manage fee structures, track payments, and generate financial reports.</p>
+        </div>
+
+        <div class="card">
+            <h3>Teacher Management</h3>
+            <p>Manage teacher profiles, schedules, and assignments.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-links">
+<a href="#">About Us</a>
+<a href="#">Contact</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+</div>
+<p>@2024 EduLink. All rights reserved.</p>
+</footer>
+
+<script>
+
+function openModal() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function login() {
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let role = document.getElementById("role").value;
+
+    // Validation
+    if (email === "" || password === "" || role === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    // Basic Email Pattern Check
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        alert("Enter valid email");
+        return;
+    }
+
+    // Redirect to dashboard page
+    window.location.href = "dashboard.html";
+}
+
+
+/* SHOW DASHBOARD */
+document.getElementById("loginModal").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+
+
+
+
+
+
+
+window.addEventListener("scroll",function(){
+
+let navbar=document.getElementById("navbar");
+
+if(window.scrollY>50){
+navbar.classList.add("scrolled");
+}
+else{
+navbar.classList.remove("scrolled");
+}
+
+});
+
+</script>
+
+
+</body>
+</html>

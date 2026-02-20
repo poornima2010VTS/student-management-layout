@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduLink</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 20px;
+    color: #081D32;
+    text-decoration: none;
+}
+
+.logo i {
+    font-size: 18px;
+    color: #081D32;
+}
+
+/* .logo:hover {
+    color: #195898;
+} */
+
+/* .logo:hover i {
+    color: #195898;
+} */
+
+
+/* Group nav + login together */
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #195898;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #081D32;
+}
+
+.login-btn {
+    background: linear-gradient(90deg, #195898, #081D32);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+}
+
+/* ================= MAIN ================= */
+
+/* MAIN SECTION */
+.main-content {
+    padding: 40px 8%;
+    background-color: #f4f6f9; /* light grey background */
+    min-height: 80vh;
+}
+
+/* CENTER IMAGE */
+.image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* IMAGE STYLE */
+.main-image {
+    width: 100%;
+    max-width: 1300px;   /* controls max size */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: #4D7399;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-links {
+    margin-bottom: 25px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 25px;
+    font-weight: 400;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: white;
+    margin: 0 12px;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+
+.footer p {
+    font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+
+    .nav a {
+        font-size: 14px;
+    }
+
+    .right-section {
+        gap: 15px;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-radius: 8px;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .right-section {
+        gap: 10px;
+    }
+
+    .login-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-layer-group"></i>
+           EduLink
+    </a>
+
+    <div class="right-section">
+        <nav class="nav">
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="students.html">Students</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="exam.html">Exams & Result</a>
+            <a href="Fees.html">Fees</a>
+            <a href="Settings.html">Settings</a>
+        </nav>
+
+        <button class="login-btn">Login</button>
+    </div>
+    <div class="menu-toggle">☰</div>
+
+</header>
+
+
+<!-- MAIN CONTENT (Demo Space) -->
+<main class="main-content">
+    <div class="image-wrapper">
+        <img src="attend.jpg" 
+             alt="Attendance Management" 
+             class="main-image">
+    </div>
+</main>
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+
+   <div class="social-icons">
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+   </div>
+
+
+    <p>©2024 EduLink. All rights reserved.</p>
+</footer>
+
+<script> 
+// Simple Login Button Click
+document.querySelector(".login-btn").addEventListener("click", function() {
+    alert("Login button clicked!");
+});
+
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+toggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+</script>
+</body>
+</html>

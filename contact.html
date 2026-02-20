@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLink</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    padding-top: 80px;
+    color: #081D32;
+    background: #ffffff;
+}
+
+/* ===== HEADER ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 80px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e5e7eb;
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    padding: 14px 80px;
+}
+
+/* Logo */
+.logo {
+    font-size: 20px;
+    font-weight: 600;
+    color: #081D32;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #081D32;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #195898;
+}
+
+/* Login Button */
+.login-btn {
+    padding: 10px 26px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(to right, #195898, #081D32);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(8,29,50,0.3);
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    height: 65vh;
+    background-image: url("about.png"); /* your attached image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* Overlay */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(8,29,50,0.65);
+}
+
+.hero-content {
+    position: relative;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #f1f5f9;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #4D7399;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.prototype-image {
+  width: 100%;          /* container spans full width */
+  padding: 0;           /* remove padding if you want edge-to-edge */
+  background: white;    /* optional background */
+}
+
+.prototype-image img {
+  width: 100%;          /* image fills container width */
+  height: auto;         /* keeps aspect ratio */
+  display: block;       /* removes inline spacing */
+}
+.section-one{
+    height: 20px;   /* creates empty vertical space */
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="navbar" id="navbar">
+    <div class="logo">EduLink</div>
+
+    <nav class="nav-links">
+     <a href="home.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="features.html">Features</a>
+<a href="contact.html">Contact</a>
+ 
+        <button class="login-btn">Login</button>
+    </nav>
+</header>
+
+<!-- ================= PRODUCT HERO SECTION ================= -->
+<section class="section-one">
+</section>
+<section class="prototype-image">
+<img src="contactus.png" alt="Prototype section image">
+</section>
+<section class="section-one">
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+    <p>© 2024 EduLink. All rights reserved.</p>
+</footer>
+
+<!-- ===== SCROLL EFFECT ===== -->
+<script>
+window.addEventListener("scroll", function () {
+    const navbar = document.getElementById("navbar");
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+</script>
+
+</body>
+</html>

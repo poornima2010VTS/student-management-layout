@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduLink</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+
+
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+/* ================= HEADER ================= */
+
+.header {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 20px;
+    color: #081D32;
+    text-decoration: none;
+}
+
+.logo i {
+    font-size: 18px;
+    color: #081D32;
+}
+
+/* .logo:hover {
+    color: #195898;
+} */
+
+/* .logo:hover i {
+    color: #195898;
+} */
+
+
+/* Group nav + login together */
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #195898;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #081D32;
+}
+
+.login-btn {
+    background: linear-gradient(90deg, #195898, #081D32);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+}
+
+body{
+    font-family: 'Inter', sans-serif;
+    background:#f5f7fa;
+}
+
+/* HERO SECTION */
+.exam-hero{
+    padding:40px 60px 20px 60px;
+}
+
+.exam-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.exam-title{
+    font-size:32px;
+    font-weight:600;
+    color:#081D32;
+}
+
+.create-btn{
+    background:#e9eef3;
+    color:#081D32;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    font-size:14px;
+    cursor:pointer;
+    box-shadow:0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* TABS */
+.exam-tabs{
+    display:flex;
+    gap:35px;
+    margin-top:25px;
+}
+
+.exam-tabs a{
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    color:#4D7399;
+    padding-bottom:8px;
+    cursor:pointer;
+    position:relative;
+}
+
+.exam-tabs a.active{
+    color:#081D32;
+}
+
+.exam-tabs a.active::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:#195898;
+}
+
+/* CONTENT SECTION */
+.exam-content{
+    padding:20px 60px 60px 60px;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:600;
+    color:#081D32;
+    margin-bottom:20px;
+}
+
+/* CARD */
+.result-card{
+    background:white;
+    border-radius:10px;
+    border:2px solid #195898;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    padding:18px;
+    font-weight:600;
+    background:#eef3f8;
+    color:#081D32;
+}
+
+td{
+    padding:22px 18px;
+    font-size:15px;
+    color:#081D32;
+}
+
+tr:not(:last-child){
+    border-bottom:1px solid #e5e5e5;
+}
+
+/* TOTAL MARKS */
+.total-marks{
+    margin-top:25px;
+    font-size:20px;
+    color:#4D7399;
+    font-weight:500;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .exam-hero,
+    .exam-content{
+        padding:20px;
+    }
+
+    .exam-top{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .exam-title{
+        font-size:24px;
+    }
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: #4D7399;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-links {
+    margin-bottom: 25px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 25px;
+    font-weight: 400;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: white;
+    margin: 0 12px;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+
+.footer p {
+    font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+
+    .nav a {
+        font-size: 14px;
+    }
+
+    .right-section {
+        gap: 15px;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-radius: 8px;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .right-section {
+        gap: 10px;
+    }
+
+    .login-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-layer-group"></i>
+           EduLink
+    </a>
+
+    <div class="right-section">
+        <nav class="nav">
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="teachers.html">Teachers</a>
+            <a href="students.html">Students</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="exam.html">Exams & Result</a>
+            <a href="Fees.html">Fees</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <button class="login-btn">Login</button>
+    </div>
+    <div class="menu-toggle">☰</div>
+
+</header>
+
+
+<!-- MAIN CONTENT (Demo Space) -->
+
+<div class="exam-hero">
+
+    <div class="exam-top">
+        <div class="exam-title">Exams & Results</div>
+        <button class="create-btn">Create Exam</button>
+    </div>
+
+    <div class="exam-tabs">
+        <a onclick="setActive(this); loadPage('upcoming.html')">Upcoming Exams</a>
+        <a onclick="setActive(this); loadPage('past.html')">Past Exams</a>
+        <a onclick="setActive(this); loadPage('result.html')" class="active">Results</a>
+    </div>
+
+</div>
+
+<!-- CONTENT AREA -->
+<div class="exam-content">
+
+    <div id="contentArea">
+
+        <!-- Default Results Section -->
+
+        <div class="section-title">Results</div>
+
+        <div class="result-card">
+            <table>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks Obtained</th>
+                    <th>Total Marks</th>
+                    <th>Grade</th>
+                </tr>
+                <tr>
+                    <td>Mathematics</td>
+                    <td>85</td>
+                    <td>100</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>Science</td>
+                    <td>78</td>
+                    <td>100</td>
+                    <td>B+</td>
+                </tr>
+                <tr>
+                    <td>English</td>
+                    <td>92</td>
+                    <td>100</td>
+                    <td>A+</td>
+                </tr>
+                <tr>
+                    <td>Social Studies</td>
+                    <td>88</td>
+                    <td>100</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>Computer Science</td>
+                    <td>95</td>
+                    <td>100</td>
+                    <td>A+</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="total-marks">
+            Total Marks: 438 / 500 | Grade: A
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+
+   <div class="social-icons">
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+   </div>
+
+
+    <p>©2024 EduLink. All rights reserved.</p>
+</footer>
+
+<script> 
+// Simple Login Button Click
+document.querySelector(".login-btn").addEventListener("click", function() {
+    alert("Login button clicked!");
+});
+
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+toggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+function loadPage(page){
+    fetch(page)
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("contentArea").innerHTML = data;
+    });
+}
+
+function setActive(element){
+    document.querySelectorAll(".exam-tabs a").forEach(tab=>{
+        tab.classList.remove("active");
+    });
+    element.classList.add("active");
+}
+
+</script>
+</body>
+</html>
